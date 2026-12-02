@@ -140,3 +140,23 @@ Usage: <class_name>.update(<_id>, <dictionary>)
 (hbnb) ["[User] (98bea5de-9cb0-4d78-8a9d-c4de03521c30) {'updated_at': datetime.datetime(2020, 2, 19, 21, 47, 29, 134362), 'name': 'Fred the Frog', 'age': 9, 'id': '98bea5de-9cb0-4d78-8a9d-c4de03521c30', 'created_at': datetime.datetime(2020, 2, 19, 21, 47, 29, 134343)}"]
 ```
 <br>
+
+---
+
+## About This Fork
+
+This repository is a fork of the original
+[AirBnB_clone](https://github.com/justinmajetich/AirBnB_clone)
+repository by [justinmajetich](https://github.com/justinmajetich).
+
+This fork was created as part of the ALU Software Engineering
+programme to continue working with and learning from an existing
+codebase.
+
+### Additional Contributor
+
+- **Name:** Grace Umwiza
+- **GitHub:** [grace1513](https://github.com/grace1513)
+
+The original authors and their contributions are preserved
+in the `AUTHORS` file.

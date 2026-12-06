@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Sets up a web server for serving AirBnB static files
+
+set -e
 
 # Install Nginx if it is not already installed
 if ! command -v nginx >/dev/null 2>&1; then
@@ -10,7 +13,7 @@ fi
 mkdir -p /data/web_static/releases/test
 mkdir -p /data/web_static/shared
 
-# Create a fake HTML file
+# Create the test HTML file
 cat > /data/web_static/releases/test/index.html <<'EOF'
 <html>
   <head>
@@ -31,21 +34,25 @@ chown -R ubuntu:ubuntu /data/
 # Configure Nginx
 NGINX_SITE="/etc/nginx/sites-available/default"
 
-if [ -f "$NGINX_SITE" ]; then
-    if ! grep -q "BEGIN WEB_STATIC" "$NGINX_SITE"; then
-        sed -i '/^}/i\
-    # BEGIN WEB_STATIC\
-    location /hbnb_static/ {\
-        alias /data/web_static/current/;\
-    }\
-    # END WEB_STATIC\
-' "$NGINX_SITE"
-    fi
+if [ -f "$NGINX_SITE" ] && ! grep -q "BEGIN WEB_STATIC" "$NGINX_SITE"; then
+    awk '
+    /^}/ && !inserted {
+        print "    # BEGIN WEB_STATIC"
+        print "    location /hbnb_static/ {"
+        print "        alias /data/web_static/current/;"
+        print "    }"
+        print "    # END WEB_STATIC"
+        inserted = 1
+    }
+    { print }
+    ' "$NGINX_SITE" > "${NGINX_SITE}.tmp"
+
+    mv "${NGINX_SITE}.tmp" "$NGINX_SITE"
 fi
 
-# Test Nginx configuration and restart if valid
-if nginx -t; then
-    systemctl restart nginx || service nginx restart
-fi
+# Test Nginx configuration
+nginx -t
 
-exit 0
+# Restart Nginx
+service nginx restart
+

@@ -16,7 +16,6 @@ do_deploy = deployment["do_deploy"]
 # Web servers
 env.hosts = ['<IP web-01>', '<IP web-02>']
 
-
 def deploy():
     """
     Creates and distributes an archive to the web servers.
@@ -27,4 +26,3 @@ def deploy():
         return False
 
     return do_deploy(archive_path)
-

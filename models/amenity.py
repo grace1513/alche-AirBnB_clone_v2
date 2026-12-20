@@ -1,7 +1,14 @@
 #!/usr/bin/python3
-""" State Module for HBNB project """
-from models.base_model import BaseModel
+"""Amenity module for the HBNB project"""
+
+from sqlalchemy import Column, String
+
+from models.base_model import Base, BaseModel
 
 
-class Amenity(BaseModel):
-    name = ""
+class Amenity(BaseModel, Base):
+    """Amenity class"""
+
+    __tablename__ = 'amenities'
+
+    name = Column(String(128), nullable=False)

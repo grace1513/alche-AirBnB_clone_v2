@@ -1,11 +1,10 @@
-
 #!/usr/bin/python3
 """Distributes an archive to web servers."""
 
 from fabric.api import env, run, put, settings
 import os
 
-env.hosts = ['<IP web-01>', '<IP web-02>']
+env.hosts = ['<44.211.218.59>', '<44.203.58.183>']
 
 
 def do_deploy(archive_path):

@@ -1,10 +1,10 @@
-
 #!/usr/bin/python3
 """Fabric script that generates a .tgz archive from web_static."""
 
-from fabric.api import local
-from datetime import datetime
 import os
+from datetime import datetime
+
+from fabric.api import local
 
 
 def do_pack():

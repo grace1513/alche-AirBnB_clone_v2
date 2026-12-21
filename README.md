@@ -155,8 +155,7 @@ codebase.
 
 ### Additional Contributor
 
-- **Name:** Grace Umwiza
-- **GitHub:** [grace1513](https://github.com/grace1513)
+- **Name:** Grace Umwiza , Chrys Gnagne
 
 The original authors and their contributions are preserved
 in the `AUTHORS` file.
